@@ -38,7 +38,7 @@ public final class MotdCommand extends CommandInfo {
     public void execute(final SenderInfo sender, final String[] args) {
         int indexOffset = 1;
         boolean timer = false;
-        if (args.length > indexOffset && args[indexOffset].equalsIgnoreCase("timer")) {
+        if (args.length > indexOffset && args[indexOffset].equalsIgnoreCase("temporizador")) {
             if (!getSettings().hasTimerSpecificPingMessages()) {
                 sender.send(getMessage("timerMotdDisabled"));
                 return;
@@ -81,7 +81,7 @@ public final class MotdCommand extends CommandInfo {
         if (args.length == 2) {
             final List<String> list = new ArrayList<>();
             if (getSettings().hasTimerSpecificPingMessages()) {
-                list.add("timer");
+                list.add("temporizador");
             }
 
             final List<String> modes = new ArrayList<>(getSettings().getConfig().getSection("ping-message").getSection("messages").getKeys());

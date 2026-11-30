@@ -10,7 +10,7 @@ plugins {
 allprojects {
     group = "eu.kennytv.maintenance"
     version = property("projectVersion") as String // from gradle.properties
-    description = "Enable maintenance mode with a custom maintenance motd and icon."
+    description = "Ative o modo de manutenção com mensagens e ícone personalizados."
 }
 
 val platforms = setOf(

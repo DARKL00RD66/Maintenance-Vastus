@@ -20,6 +20,9 @@ package eu.kennytv.maintenance.paper.command;
 import eu.kennytv.maintenance.core.Settings;
 import eu.kennytv.maintenance.core.command.MaintenanceCommand;
 import eu.kennytv.maintenance.paper.MaintenancePaperPlugin;
+import eu.kennytv.maintenance.paper.command.ShutdownManager;
+import eu.kennytv.maintenance.paper.command.ShutdownCommand;
+import eu.kennytv.maintenance.paper.command.ShutdownCancelCommand;
 import eu.kennytv.maintenance.paper.util.PaperSenderInfo;
 import java.util.List;
 import org.bukkit.command.Command;
@@ -32,6 +35,9 @@ public final class MaintenancePaperCommand extends MaintenanceCommand implements
     public MaintenancePaperCommand(final MaintenancePaperPlugin plugin, final Settings settings) {
         super(plugin, settings);
         registerCommands();
+        final ShutdownManager shutdownManager = new ShutdownManager(plugin);
+        add(new ShutdownCommand(plugin, shutdownManager), "desligar");
+        add(new ShutdownCancelCommand(plugin, shutdownManager), "cancelar");
     }
 
     @Override

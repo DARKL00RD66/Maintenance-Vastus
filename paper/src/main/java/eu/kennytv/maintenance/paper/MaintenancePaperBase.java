@@ -34,7 +34,9 @@ public final class MaintenancePaperBase extends JavaPlugin implements Maintenanc
 
     @Override
     public void onDisable() {
-        maintenance.disable();
+        if (maintenance != null) {
+            maintenance.disable();
+        }
     }
 
     @Override

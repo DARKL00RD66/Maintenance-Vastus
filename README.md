@@ -1,39 +1,42 @@
 # Maintenance
-[![Version](https://img.shields.io/github/release/kennytv/Maintenance.svg)](https://github.com/kennytv/Maintenance/releases)
-![Build Status](https://github.com/kennytv/Maintenance/workflows/Build/badge.svg)
-[![Crowdin](https://badges.crowdin.net/maintenance/localized.svg)](https://crowdin.com/project/maintenance)
-[![Discord](https://img.shields.io/discord/489135856284729384.svg?label=Discord&logo=discord&logoColor=fff)](https://discord.gg/vGCUzHq)
 
-Maintenance is the most customizable free maintenance plugin for your Minecraft server you can find. It runs on Paper (also Spigot, but with limited functionality), BungeeCord, Sponge, as well as Velocity.
+[![Versão](https://img.shields.io/github/release/kennytv/Maintenance.svg)](https://github.com/kennytv/Maintenance/releases)
+![Estado da compilação](https://github.com/kennytv/Maintenance/workflows/Build/badge.svg)
 
-Its features include:
-* A custom motd as well as server icon, that will be shown during maintenance
-* Start- and endtimers, which will enable/disable maintenance mode after the time is up
-* A '%TIMER%' variable usable in the pingmessage, to show the time until a running endtimer finishes (other variables and tricks are explained in the configuration file's comments)
-* A maintenance whitelist, to grant specific players the ability to join while you're working on your server
-* Nearly all messages are editable via the language file, given in a multitude of different languages
-* Features specifically for Bungee/Velocity
-  * Only want to enable maintenance on a single server? You can also do so by using the `/maintenance <on/off> <servername>` command
-  * Link multiple proxy instances through a Redis connection, so you don't have to change maintenance status or whitelisted players on each proxy by hand
-  * Use PlaceholderAPI placeholders with the [**MaintenanceAddon**](https://hangar.papermc.io/kennytv/MaintenanceAddon) (for Velocity and Bungee)
+O Maintenance permite ativar o modo de manutenção em servidores Minecraft, com mensagens personalizadas, ícone próprio e temporizadores.
 
-A full list of commands, permissions and configuration options can be found in the wiki listed below.
-* [Hangar Downloads](https://hangar.papermc.io/kennytv/Maintenance)
-* [Wiki](https://github.com/kennytv/Maintenance/wiki) (configuration, permissions, API usage)
-* [Changelogs](https://github.com/kennytv/Maintenance/blob/master/.github/CHANGELOG.md)
-* [Issue tracker/bug reports](https://github.com/kennytv/Maintenance/issues)
-* [Discord](https://discord.gg/vGCUzHq)
-* [PlaceholderAPI addon](https://hangar.papermc.io/kennytv/MaintenanceAddon)
+O projeto oferece suporte a Paper, Spigot (com funcionalidade limitada), BungeeCord, Sponge e Velocity.
 
+## Funcionalidades
 
-## Localization
-The English base language file is localized using Crodwin. You can see and update translations here: https://crowdin.com/project/maintenance
+- Mensagem MOTD e ícone personalizados enquanto o servidor está em manutenção.
+- Temporizadores para ativar e desativar automaticamente o modo de manutenção.
+- Variável `%TIMER%` para mostrar o tempo restante na mensagem da lista de servidores.
+- Lista de jogadores autorizados a entrar mesmo durante a manutenção.
+- Arquivo de idioma para personalizar as mensagens.
+- Integrações específicas para BungeeCord e Velocity:
+  - Ativação da manutenção em um único servidor ou globalmente.
+  - Sincronização entre várias instâncias de proxy por meio de Redis.
+  - Integração com PlaceholderAPI por meio do MaintenanceAddon.
 
-Join [our Discord](https://discord.gg/vGCUzHq) if you want to get the proofreader or translator role on the project.
-Adding translations for languages not yet listed is always appreciated as well!
+## Comandos no Paper
 
-## Compiling
-To create a working jar yourself, simply clone the project and compile it with Gradle (`gradlew build`). To compile, you need a JDK 21+ (although it targets 17).
+O comando principal é `/maintenance`. Os subcomandos desta versão estão em português:
 
-## License
-This project is licensed under the [GNU General Public License v3](LICENSE.txt).
+- `/maintenance ativar` e `/maintenance desativar`
+- `/maintenance status`
+- `/maintenance iniciar <tempo>`, `/maintenance encerrar <tempo>` e `/maintenance agendar <tempo> <duração>`
+- `/maintenance desligar <tempo>` para agendar o encerramento do servidor
+- `/maintenance cancelar` para cancelar um desligamento ou temporizador
+- `/maintenance adicionar <jogador>`, `/maintenance remover <jogador>` e `/maintenance lista`
+- `/maintenance motivo <texto>`, `/maintenance recarregar` e `/maintenance ajuda`
+
+No fim de um desligamento agendado, a manutenção é ativada e o processo do servidor é encerrado. O plugin não reinicia o servidor; uma eventual inicialização automática depende exclusivamente da configuração do painel de hospedagem.
+
+## Compilação
+
+Para compilar o projeto, clone o repositório e execute `./gradlew build`. É necessário JDK 21 ou superior.
+
+## Licença
+
+Este projeto é distribuído sob a licença [GNU General Public License v3](LICENSE.txt).

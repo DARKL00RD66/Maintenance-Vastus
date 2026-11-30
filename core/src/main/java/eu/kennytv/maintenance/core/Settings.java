@@ -47,8 +47,8 @@ import org.jetbrains.annotations.Nullable;
 
 public class Settings implements eu.kennytv.maintenance.api.Settings {
     public static final String NEW_LINE_REPLACEMENT = "<br>";
-    private static final int CONFIG_VERSION = 12;
-    private static final int LANGUAGE_VERSION = 5;
+    private static final int CONFIG_VERSION = 13;
+    private static final int LANGUAGE_VERSION = 6;
     protected final MaintenancePlugin plugin;
     private final Map<UUID, String> whitelistedPlayers = new HashMap<>();
     private final String[] unsupportedFields;
@@ -112,7 +112,7 @@ public class Settings implements eu.kennytv.maintenance.api.Settings {
             whitelist = new Config(new File(plugin.getDataFolder(), "WhitelistedPlayers.yml"));
             whitelist.load();
         } catch (final Exception e) {
-            throw new RuntimeException("Unable to load Maintenance files - probably a malformed config file", e);
+            throw new RuntimeException("Não foi possível carregar os arquivos do Maintenance. O arquivo de configuração pode estar malformado.", e);
         }
 
         loadSettings();
@@ -122,13 +122,13 @@ public class Settings implements eu.kennytv.maintenance.api.Settings {
             language = new Config(new File(plugin.getDataFolder(), "language-" + languageName + ".yml"));
             language.load();
         } catch (final IOException e) {
-            throw new RuntimeException("Unable to load Maintenance language file - probably a malformed file", e);
+            throw new RuntimeException("Não foi possível carregar o idioma do Maintenance. O arquivo pode estar malformado.", e);
         }
 
         try {
             updateLanguageFile();
         } catch (final IOException e) {
-            plugin.getLogger().log(Level.SEVERE, "Couldn't update language file", e);
+            plugin.getLogger().log(Level.SEVERE, "Não foi possível atualizar o arquivo de idioma", e);
         }
 
         prefixString = language.getString("prefix");
@@ -141,7 +141,7 @@ public class Settings implements eu.kennytv.maintenance.api.Settings {
         try {
             config.save();
         } catch (final IOException e) {
-            plugin.getLogger().log(Level.SEVERE, "Couldn't save the config file!", e);
+            plugin.getLogger().log(Level.SEVERE, "Não foi possível salvar o arquivo de configuração!", e);
         }
     }
 
@@ -156,7 +156,7 @@ public class Settings implements eu.kennytv.maintenance.api.Settings {
             try (final InputStream in = plugin.getResource(from)) {
                 Files.copy(in, file.toPath());
             } catch (final IOException e) {
-                throw new RuntimeException("Unable to create " + name + " file for Maintenance!", e);
+                throw new RuntimeException("Não foi possível criar o arquivo " + name + " do Maintenance!", e);
             }
         }
     }
@@ -165,7 +165,7 @@ public class Settings implements eu.kennytv.maintenance.api.Settings {
         try {
             whitelist.save();
         } catch (final IOException e) {
-            plugin.getLogger().log(Level.SEVERE, "Couldn't save the whitelisted players file!", e);
+            plugin.getLogger().log(Level.SEVERE, "Não foi possível salvar a lista de jogadores permitidos!", e);
         }
     }
 
@@ -176,14 +176,14 @@ public class Settings implements eu.kennytv.maintenance.api.Settings {
 
         try (final InputStream in = plugin.getResource(fileName)) {
             if (in == null) {
-                throw new IOException("No bundled language file " + fileName);
+                throw new IOException("Não existe arquivo de idioma incluído no plugin: " + fileName);
             }
             Files.copy(in, file.toPath());
         } catch (final IOException e) {
-            plugin.getLogger().warning("Unable to provide language " + languageName);
+            plugin.getLogger().warning("Não foi possível disponibilizar o idioma " + languageName);
             // Fall back to English language (if not already selected)
             if (!languageName.equals("en")) {
-                plugin.getLogger().warning("Falling back to default language: en");
+                plugin.getLogger().warning("Voltando ao idioma padrão: en");
                 languageName = "en";
                 createLanguageFile();
             }
@@ -264,7 +264,7 @@ public class Settings implements eu.kennytv.maintenance.api.Settings {
             try {
                 whitelistedPlayers.put(UUID.fromString(entry.getKey()), String.valueOf(entry.getValue()));
             } catch (final IllegalArgumentException e) {
-                plugin.getLogger().warning("Invalid WhitelistedPlayers entry: " + entry.getKey());
+                plugin.getLogger().warning("Entrada inválida na lista de jogadores permitidos: " + entry.getKey());
             }
         }
     }
@@ -285,16 +285,16 @@ public class Settings implements eu.kennytv.maintenance.api.Settings {
 
         try {
             Files.move(oldDir.toPath(), plugin.getDataFolder().toPath());
-            plugin.getLogger().info("Moved old " + oldDirName + " to new " + plugin.getDataFolder().getName() + " directory!");
+            plugin.getLogger().info("A pasta antiga " + oldDirName + " foi movida para " + plugin.getDataFolder().getName() + "!");
         } catch (final IOException e) {
-            plugin.getLogger().log(Level.SEVERE, "Error while copying " + oldDirName + " to new " + plugin.getDataFolder().getName() + " directory!", e);
+            plugin.getLogger().log(Level.SEVERE, "Erro ao copiar " + oldDirName + " para a pasta " + plugin.getDataFolder().getName() + "!", e);
         }
     }
 
     private void updateConfig() {
         final int version = config.getInt("config-version");
         if (version != CONFIG_VERSION) {
-            plugin.getLogger().info("Updating config to the latest version...");
+            plugin.getLogger().info("Atualizando a configuração para a versão mais recente...");
             if (version < 6) {
                 // Legacy text to MiniMessage
                 config.getStringList("pingmessages").replaceAll(this::legacyToMinimessage);
@@ -343,6 +343,10 @@ public class Settings implements eu.kennytv.maintenance.api.Settings {
                 // Fix typo in the shipped config key :>
                 config.move("redis.enables", "redis.enabled");
             }
+            if (version < 13) {
+                // Altera as instalações existentes para a tradução em português do Brasil.
+                config.set("language", "pt");
+            }
 
             createFile("config-new.yml", "config.yml");
             final File file = new File(plugin.getDataFolder(), "config-new.yml");
@@ -361,7 +365,7 @@ public class Settings implements eu.kennytv.maintenance.api.Settings {
             tempConfig.clear();
 
             saveConfig();
-            plugin.getLogger().info("Done! Updated config!");
+            plugin.getLogger().info("Concluído! Configuração atualizada!");
         }
     }
 
@@ -371,7 +375,7 @@ public class Settings implements eu.kennytv.maintenance.api.Settings {
             return;
         }
 
-        plugin.getLogger().info("Updating language file to the latest version...");
+        plugin.getLogger().info("Atualizando o arquivo de idioma para a versão mais recente...");
         if (version < 1) {
             for (final Map.Entry<String, Object> entry : language.getValues().entrySet()) {
                 if (!(entry.getValue() instanceof String value)) {
@@ -397,13 +401,21 @@ public class Settings implements eu.kennytv.maintenance.api.Settings {
         }
 
         language.addMissingFields(tempConfig);
+        if ("pt".equals(languageName) && version < 6) {
+            // Atualiza as mensagens em português sem modificar o prefixo configurado pelo administrador.
+            for (final Map.Entry<String, Object> entry : tempConfig.getValues().entrySet()) {
+                if (!"prefix".equals(entry.getKey()) && entry.getValue() instanceof String) {
+                    language.set(entry.getKey(), entry.getValue());
+                }
+            }
+        }
         language.replaceComments(tempConfig);
         tempConfig.clear();
 
         language.set("language-version", LANGUAGE_VERSION);
 
         language.save();
-        plugin.getLogger().info("Updated language file!");
+        plugin.getLogger().info("Arquivo de idioma atualizado!");
     }
 
     private String legacyToMinimessage(final String s) {
@@ -427,7 +439,7 @@ public class Settings implements eu.kennytv.maintenance.api.Settings {
     private String getConfigMessage(final ConfigSection section, final String path) {
         final String s = section.getString(path);
         if (s == null) {
-            plugin.getLogger().warning("The config file is missing the following string: " + path);
+            plugin.getLogger().warning("Está faltando a seguinte opção no arquivo de configuração: " + path);
             return path;
         }
         return replaceNewlineVar(s);
@@ -440,7 +452,7 @@ public class Settings implements eu.kennytv.maintenance.api.Settings {
     public String getLanguageString(final String path, final String... replacements) {
         String s = language.getString(path);
         if (s == null) {
-            plugin.getLogger().warning("The language file is missing the following string: " + path);
+            plugin.getLogger().warning("Está faltando a seguinte mensagem no arquivo de idioma: " + path);
             return path;
         }
         if (replacements.length != 0) {
@@ -459,7 +471,7 @@ public class Settings implements eu.kennytv.maintenance.api.Settings {
     public String getWebhookMessage(final String path, final String... replacements) {
         String s = language.getString(path);
         if (s == null) {
-            plugin.getLogger().warning("The language file is missing the following webhook message: " + path);
+            plugin.getLogger().warning("Está faltando a seguinte mensagem de webhook no arquivo de idioma: " + path);
             return path;
         }
         if (replacements.length != 0) {

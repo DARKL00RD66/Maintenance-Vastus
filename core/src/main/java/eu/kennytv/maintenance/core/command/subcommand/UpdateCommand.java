@@ -41,7 +41,7 @@ public final class UpdateCommand extends CommandInfo {
         }
 
         if (!plugin.updateAvailable()) {
-            sender.sendPrefixedRich("<green>You already have the latest version of the plugin!");
+            sender.sendPrefixedRich("<green>Você já está utilizando a versão mais recente do plugin!");
             return;
         }
 
@@ -60,17 +60,17 @@ public final class UpdateCommand extends CommandInfo {
 
     private void checkForUpdate(final SenderInfo sender) {
         if (!plugin.updateAvailable()) {
-            sender.sendPrefixedRich("<green>You already have the latest version of the plugin!");
+            sender.sendPrefixedRich("<green>Você já está utilizando a versão mais recente do plugin!");
             return;
         }
 
-        sender.sendPrefixedRich("<red>Newest version available: <green>Version " + plugin.getNewestVersion() + "<red>, you're on <green>" + plugin.getVersion());
-        sender.sendPrefixedRich("<b><red>WARNING: <red>You will have to restart the server to prevent further issues and to complete the update! If you can't do that, don't update!");
+        sender.sendPrefixedRich("<red>Nova versão disponível: <green>Versão " + plugin.getNewestVersion() + "<red>, sua versão atual é <green>" + plugin.getVersion());
+        sender.sendPrefixedRich("<b><red>AVISO: <red>Você precisará encerrar e iniciar o servidor pelo painel para concluir a atualização. Se não puder fazer isso, não atualize!");
 
         sender.send(Component.text().append(MiniMessage.miniMessage().deserialize("<gold>× <dark_gray>[<green>Update<dark_gray>]"))
-                .clickEvent(ClickEvent.runCommand("/maintenance forceupdate"))
-                .hoverEvent(HoverEvent.showText(Component.text().content("Click here to update the plugin").color(NamedTextColor.GREEN)))
-                .append(Component.text().content(", or manually run ").color(NamedTextColor.GRAY))
-                .append(Component.text().content("/maintenance forceupdate").color(NamedTextColor.RED)).build());
+                .clickEvent(ClickEvent.runCommand("/maintenance atualizar-forcado"))
+                .hoverEvent(HoverEvent.showText(Component.text().content("Clique aqui para atualizar o plugin").color(NamedTextColor.GREEN)))
+                .append(Component.text().content(", ou execute manualmente ").color(NamedTextColor.GRAY))
+                .append(Component.text().content("/maintenance atualizar-forcado").color(NamedTextColor.RED)).build());
     }
 }

@@ -40,7 +40,7 @@ public final class SetMotdCommand extends CommandInfo {
     public void execute(final SenderInfo sender, final String[] args) {
         int indexOffset = 1;
         boolean timerPingMessages = false;
-        if (args.length > indexOffset && args[indexOffset].equalsIgnoreCase("timer")) {
+        if (args.length > indexOffset && args[indexOffset].equalsIgnoreCase("temporizador")) {
             if (!getSettings().hasTimerSpecificPingMessages()) {
                 sender.send(getMessage("timerMotdDisabled"));
                 return;

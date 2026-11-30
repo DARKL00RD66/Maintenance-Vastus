@@ -62,6 +62,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.regex.Pattern;
 import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.minimessage.MiniMessage;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.jetbrains.annotations.Nullable;
 
@@ -83,12 +84,7 @@ public abstract class MaintenancePlugin implements Maintenance {
     protected MaintenancePlugin(final String version, final ServerType serverType) {
         this.version = new Version(version);
         this.serverType = serverType;
-        this.prefix = Component.text()
-                .append(Component.text().content("[").color(NamedTextColor.DARK_GRAY))
-                .append(Component.text().content("Maintenance").color(NamedTextColor.YELLOW))
-                .append(Component.text().content("]").color(NamedTextColor.DARK_GRAY))
-                .append(Component.text(" "))
-                .build();
+        this.prefix = MiniMessage.miniMessage().deserialize("<dark_gray>[<yellow>Maintenance<dark_gray>] ");
         this.eventManager = new eu.kennytv.maintenance.core.event.EventManager();
         MaintenanceProvider.setMaintenance(this);
     }
@@ -126,7 +122,7 @@ public abstract class MaintenancePlugin implements Maintenance {
             try {
                 executeConsoleCommand(command);
             } catch (final Exception e) {
-                getLogger().log(Level.SEVERE, "Error while executing extra maintenance " + (maintenance ? "enable" : "disable") + " command: " + command, e);
+                getLogger().log(Level.SEVERE, "Erro ao executar o comando adicional da manutenção " + (maintenance ? "ativar" : "desativar") + " comando: " + command, e);
             }
         }
     }
@@ -140,7 +136,7 @@ public abstract class MaintenancePlugin implements Maintenance {
             try {
                 DiscordWebhook.sendMessage(settings.getWebhookMessage(messageKey, replacements), eventType, settings);
             } catch (final Exception e) {
-                getLogger().log(Level.WARNING, "Could not send Discord webhook message", e);
+                getLogger().log(Level.WARNING, "Não foi possível enviar a mensagem para o webhook do Discord", e);
             }
         });
     }
@@ -233,17 +229,17 @@ public abstract class MaintenancePlugin implements Maintenance {
         if (settings.getSavedEndtimer() == 0) return;
 
         final long current = System.currentTimeMillis();
-        getLogger().info("Found interrupted endtimer from last uptime...");
+        getLogger().info("Foi encontrado um temporizador de encerramento interrompido na execução anterior...");
         if (!isMaintenance()) {
-            getLogger().info("Maintenance has already been disabled, thus the timer has been cancelled.");
+            getLogger().info("A manutenção já está desativada; o temporizador foi cancelado.");
             settings.setSavedEndtimer(0);
         } else if (settings.getSavedEndtimer() < current) {
-            getLogger().info("The endtimer has already expired, maintenance has been disabled.");
+            getLogger().info("O temporizador de encerramento já terminou; a manutenção foi desativada.");
             setMaintenance(false);
             settings.setSavedEndtimer(0);
         } else {
             startMaintenanceRunnable(Duration.ofMillis(settings.getSavedEndtimer() - current), false);
-            getLogger().info("The timer has been continued - maintenance will be disabled in: " + getTimerMessage());
+            getLogger().info("O temporizador foi retomado; a manutenção será desativada em: " + getTimerMessage());
         }
     }
 
@@ -258,12 +254,12 @@ public abstract class MaintenancePlugin implements Maintenance {
 
             final int compare = version.compareTo(newestVersion);
             if (compare < 0) {
-                getLogger().warning("Newest version available: Version " + newestVersion + ", you're on " + version);
+                getLogger().warning("Nova versão disponível: versão " + newestVersion + ", sua versão atual é " + version);
             } else if (compare > 0) {
                 if (version.getTag() != null && !version.getTag().isBlank()) {
-                    getLogger().info("You're running a development version, please report bugs on the Discord server (https://discord.gg/vGCUzHq) or the GitHub issue tracker (https://github.com/kennytv/Maintenance/issues)");
+                    getLogger().info("Você está utilizando uma versão de desenvolvimento. Informe erros no Discord (https://discord.gg/vGCUzHq) ou no rastreador de problemas do GitHub (https://github.com/kennytv/Maintenance/issues).");
                 } else {
-                    getLogger().info("You're running a version, that doesn't exist!");
+                    getLogger().info("A versão instalada não existe oficialmente!");
                 }
             }
         });
@@ -331,7 +327,7 @@ public abstract class MaintenancePlugin implements Maintenance {
             }
 
             if (connection.getResponseCode() == 503) {
-                getLogger().warning("Could not paste dump, pastes.dev down?");
+                getLogger().warning("Não foi possível enviar o relatório. O serviço pastes.dev pode estar indisponível.");
                 return null;
             }
 
@@ -339,14 +335,14 @@ public abstract class MaintenancePlugin implements Maintenance {
                 final String output = CharStreams.toString(new InputStreamReader(in));
                 final JsonObject jsonOutput = GSON.fromJson(output, JsonObject.class);
                 if (!jsonOutput.has("key")) {
-                    getLogger().log(Level.WARNING, "Could not paste dump, there was no key returned :(");
+                    getLogger().log(Level.WARNING, "Não foi possível enviar o relatório: o serviço não retornou uma chave.");
                     return null;
                 }
 
                 return jsonOutput.get("key").getAsString();
             }
         } catch (final IOException e) {
-            getLogger().log(Level.WARNING, "Could not paste dump :(", e);
+            getLogger().log(Level.WARNING, "Não foi possível enviar o relatório.", e);
             return null;
         }
     }
@@ -354,14 +350,14 @@ public abstract class MaintenancePlugin implements Maintenance {
     public void loadMaintenanceIcon() {
         final File file = new File(getDataFolder(), "maintenance-icon.png");
         if (!file.exists()) {
-            getLogger().warning("Could not find a 'maintenance-icon.png' file - did you create one in the plugin's folder?");
+            getLogger().warning("Não foi possível encontrar o arquivo 'maintenance-icon.png'. Verifique se ele está na pasta do plugin.");
             return;
         }
 
         try {
             loadIcon(file);
         } catch (final Exception e) {
-            getLogger().log(Level.WARNING, "Could not load the 'maintenance-icon.png' file!", e);
+            getLogger().log(Level.WARNING, "Não foi possível carregar o arquivo 'maintenance-icon.png'!", e);
         }
     }
 

@@ -38,7 +38,11 @@ public final class ToggleCommand extends CommandInfo {
             return;
         }
 
-        final boolean maintenance = args[0].equalsIgnoreCase("on");
+        final boolean maintenance = args[0].equalsIgnoreCase("ativar");
+        if (!maintenance && !args[0].equalsIgnoreCase("desativar")) {
+            sender.send(getHelpMessage());
+            return;
+        }
         final String mode;
         if (maintenance && args.length == 2) {
             mode = args[1].toLowerCase(Locale.ROOT);
@@ -66,7 +70,7 @@ public final class ToggleCommand extends CommandInfo {
 
     @Override
     public List<String> getTabCompletion(final SenderInfo sender, final String[] args) {
-        if (args.length != 2 || !args[0].equalsIgnoreCase("on")) {
+        if (args.length != 2 || !args[0].equalsIgnoreCase("ativar")) {
             return Collections.emptyList();
         }
 
