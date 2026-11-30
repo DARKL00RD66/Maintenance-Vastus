@@ -6,7 +6,7 @@ jedis = "8.0.1"
 bstats = "3.2.1"
 
 # Provided on good platforms, shaded in Bungee
-adventure = "5.2.0"
+adventure = "4.25.0"
 adventurePlatform = "4.4.1"
 
 # Provided
