@@ -24,7 +24,7 @@ import eu.kennytv.maintenance.core.util.SenderInfo;
 public final class AbortTimerCommand extends CommandInfo {
 
     public AbortTimerCommand(final MaintenancePlugin plugin) {
-        super(plugin, "timer");
+        super(plugin, "timer", false);
     }
 
     @Override

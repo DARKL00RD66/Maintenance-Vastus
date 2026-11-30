@@ -73,7 +73,7 @@ public final class HelpCommand extends CommandInfo {
         final List<Component> filteredCommands = commands.subList((page - 1) * COMMANDS_PER_PAGE, Math.min(page * COMMANDS_PER_PAGE, commands.size()));
 
         final Component header = getMessage("helpHeader",
-                "%NAME%", "Maintenance" + plugin.getServerType(),
+                "%NAME%", "Manutenção" + plugin.getServerType(),
                 "%PAGE%", Integer.toString(page),
                 "%MAX%", Integer.toString((commands.size() + getDivide(commands.size())) / COMMANDS_PER_PAGE));
         sender.send(Component.empty());
@@ -85,7 +85,7 @@ public final class HelpCommand extends CommandInfo {
         if (page * COMMANDS_PER_PAGE < commands.size()) {
             sender.send(getMessage("helpNextPage", "%PAGE%", Integer.toString(page + 1)));
         } else {
-            sender.sendRich("<dark_gray>× <yellow>Version: " + plugin.getVersion() + " <gray>by <aqua>kennytv");
+            sender.sendRich("<dark_gray>× <yellow>Versão: " + plugin.getVersion() + " <gray>por <aqua>kennytv");
         }
 
         sender.send(header);

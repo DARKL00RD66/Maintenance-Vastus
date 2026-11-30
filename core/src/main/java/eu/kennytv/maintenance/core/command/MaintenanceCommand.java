@@ -33,7 +33,6 @@ import eu.kennytv.maintenance.core.command.subcommand.SetMotdCommand;
 import eu.kennytv.maintenance.core.command.subcommand.StarttimerCommand;
 import eu.kennytv.maintenance.core.command.subcommand.StatusCommand;
 import eu.kennytv.maintenance.core.command.subcommand.ToggleCommand;
-import eu.kennytv.maintenance.core.command.subcommand.UpdateCommand;
 import eu.kennytv.maintenance.core.command.subcommand.WhitelistAddCommand;
 import eu.kennytv.maintenance.core.command.subcommand.WhitelistCommand;
 import eu.kennytv.maintenance.core.command.subcommand.WhitelistRemoveCommand;
@@ -64,23 +63,22 @@ public abstract class MaintenanceCommand {
     }
 
     protected void registerCommands() {
-        add(help, "help");
-        add(new ReloadCommand(plugin), "reload");
+        add(help, "ajuda");
+        add(new ReloadCommand(plugin), "recarregar");
 
         addToggleAndTimerCommands();
 
-        add(new WhitelistCommand(plugin), "whitelist");
-        add(new WhitelistAddCommand(plugin), "add");
-        add(new WhitelistRemoveCommand(plugin), "remove");
+        add(new WhitelistCommand(plugin), "lista");
+        add(new WhitelistAddCommand(plugin), "adicionar");
+        add(new WhitelistRemoveCommand(plugin), "remover");
 
-        add(new SetMotdCommand(plugin), "setmotd");
-        add(new RemoveMotdCommand(plugin), "removemotd");
-        add(new MotdCommand(plugin), "motd");
-        add(new SetReasonCommand(plugin), "setreason");
+        add(new SetMotdCommand(plugin), "definirmensagem");
+        add(new RemoveMotdCommand(plugin), "removermensagem");
+        add(new MotdCommand(plugin), "mensagens");
+        add(new SetReasonCommand(plugin), "motivo");
 
-        add(new UpdateCommand(plugin), "update", "forceupdate");
-        add(new DumpCommand(plugin), "dump");
-        add(new DebugCommand(plugin), "debug");
+        add(new DumpCommand(plugin), "relatorio");
+        add(new DebugCommand(plugin), "depurar");
     }
 
     protected void add(final CommandInfo command, final String... aliases) {
@@ -176,7 +174,7 @@ public abstract class MaintenanceCommand {
             return null;
         }
         if (seconds < 1) {
-            sender.sendRich("<i><dark_gray>[kennytv whispers to you] <gray>Think about running a timer for a negative amount of minutes. Doesn't work <b>that</b> <gray>well.");
+            sender.sendPrefixedRich("<red>O tempo precisa ser maior que zero.");
             return null;
         }
         return duration;
@@ -187,13 +185,13 @@ public abstract class MaintenanceCommand {
     }
 
     protected void addToggleAndTimerCommands() {
-        add(new ToggleCommand(plugin), "on", "off");
+        add(new ToggleCommand(plugin), "ativar", "desativar");
         add(new StatusCommand(plugin), "status");
 
-        add(new StarttimerCommand(plugin), "starttimer", "start");
-        add(new EndtimerCommand(plugin), "endtimer", "end");
-        add(new ScheduleTimerCommand(plugin), "scheduletimer", "schedule");
-        add(new AbortTimerCommand(plugin), "aborttimer", "abort");
+        add(new StarttimerCommand(plugin), "iniciar");
+        add(new EndtimerCommand(plugin), "encerrar");
+        add(new ScheduleTimerCommand(plugin), "agendar");
+        add(new AbortTimerCommand(plugin), "cancelar");
     }
 
     public List<String> getServersCompletion(final String s) {

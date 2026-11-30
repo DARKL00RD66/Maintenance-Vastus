@@ -80,12 +80,12 @@ public final class MaintenancePaperPlugin extends MaintenancePlugin {
             if (settings.isEnablePingMessages()) {
                 serverListPlusHook.setEnabled(!settings.isMaintenance());
             }
-            plugin.getLogger().info("Enabled ServerListPlus integration");
+            plugin.getLogger().info("Integração com o ServerListPlus ativada");
         }
 
         if (false && pm.isPluginEnabled("LuckPerms")) {
             LuckPermsHook.<Player>register(this);
-            plugin.getLogger().info("Registered LuckPerms context");
+            plugin.getLogger().info("Contexto do LuckPerms registrado");
         }
     }
 

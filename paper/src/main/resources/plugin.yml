@@ -10,6 +10,22 @@ folia-supported: true
 
 commands:
   maintenance:
-    description: Maintenance main-command
+    description: Comando principal do modo de manutenção
     aliases: [mt]
     permission: maintenance.command
+permissions:
+  maintenance.command:
+    description: Permite utilizar o comando principal do plugin.
+    default: op
+  maintenance.admin:
+    description: Permite administrar todas as funções do plugin.
+    default: op
+  maintenance.shutdown:
+    description: Permite agendar ou cancelar o desligamento do servidor.
+    default: op
+  maintenance.bypass:
+    description: Permite entrar durante a manutenção.
+    default: false
+  maintenance.joinnotification:
+    description: Permite receber avisos de tentativas de entrada durante a manutenção.
+    default: op

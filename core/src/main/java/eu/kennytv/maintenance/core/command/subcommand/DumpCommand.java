@@ -22,7 +22,6 @@ import eu.kennytv.maintenance.core.command.CommandInfo;
 import eu.kennytv.maintenance.core.util.SenderInfo;
 import java.util.concurrent.TimeUnit;
 import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.TextComponent;
 import net.kyori.adventure.text.event.ClickEvent;
 import net.kyori.adventure.text.event.HoverEvent;
 import net.kyori.adventure.text.format.NamedTextColor;
@@ -40,17 +39,17 @@ public final class DumpCommand extends CommandInfo {
     public void execute(final SenderInfo sender, final String[] args) {
         if (checkArgs(sender, args, 1)) return;
         if (System.currentTimeMillis() - lastDump < TimeUnit.MINUTES.toMillis(5)) {
-            sender.sendPrefixedRich("<red>You can only create a dump every 5 minutes!");
+            sender.sendPrefixedRich("<red>Você só pode gerar um relatório a cada 5 minutos!");
             return;
         }
 
         lastDump = System.currentTimeMillis();
-        sender.sendPrefixedRich("<gray>The dump is being created, this might take a moment.");
+        sender.sendPrefixedRich("<gray>O relatório está sendo gerado. Isso pode levar alguns instantes.");
         plugin.async(() -> {
             final String key = plugin.pasteDump();
             if (key == null) {
                 if (sender.isPlayer()) {
-                    sender.sendPrefixedRich("<red>Could not paste dump (see the console for details)");
+                    sender.sendPrefixedRich("<red>Não foi possível enviar o relatório. Consulte o console para obter detalhes.");
                 }
                 return;
             }
@@ -58,10 +57,9 @@ public final class DumpCommand extends CommandInfo {
             final String url = "https://pastes.dev/" + key;
             sender.sendPrefixedRich("<red><click:open_url:'" + url + "'>" + url + "</click>");
             if (sender.isPlayer()) {
-                final TextComponent text = Component.text().content("Click here to copy the link").color(NamedTextColor.GRAY)
+                final Component text = Component.text("Clique aqui para copiar o link", NamedTextColor.GRAY)
                         .clickEvent(clickEvent(ClickEvent.Action.COPY_TO_CLIPBOARD, url))
-                        .hoverEvent(HoverEvent.showText(Component.text("Click here to copy the link to your clipboard").color(NamedTextColor.GREEN)))
-                        .build();
+                        .hoverEvent(HoverEvent.showText(Component.text("Clique para copiar o link para a área de transferência", NamedTextColor.GREEN)));
                 sender.send(plugin.prefix().append(text));
             }
         });

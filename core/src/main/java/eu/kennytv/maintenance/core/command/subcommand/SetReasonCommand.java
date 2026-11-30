@@ -39,7 +39,7 @@ public final class SetReasonCommand extends CommandInfo {
 
         final String value = String.join(" ", java.util.Arrays.copyOfRange(args, 1, args.length));
         final String reason;
-        if (value.equalsIgnoreCase("none") || value.equalsIgnoreCase("clear") || value.equals("-")) {
+        if (value.equalsIgnoreCase("nenhum") || value.equalsIgnoreCase("limpar") || value.equals("-")) {
             reason = null;
         } else {
             reason = value;
@@ -54,6 +54,6 @@ public final class SetReasonCommand extends CommandInfo {
         if (args.length != 2) {
             return Collections.emptyList();
         }
-        return Collections.singletonList("none");
+        return Collections.singletonList("nenhum");
     }
 }
